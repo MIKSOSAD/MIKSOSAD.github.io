@@ -3,163 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XZ Performance ทดลองใช้</title>
-<meta name="description" content="XZ Performance โปรแกรมจูนกล่อง ECU มอเตอร์ไซค์ ภาษาไทยทั้งโปรแกรม บน Windows ออโต้จูนน้ำมันด้วย AI และดูค่าสดผ่านสาย K-Line">
+<title>XZ Performance โปรแกรมจูน ECU มอเตอร์ไซค์</title>
+<meta name="description" content="XZ Performance โปรแกรมจูนกล่อง ECU มอเตอร์ไซค์ ภาษาไทยทั้งโปรแกรม บน Windows ออโต้จูนน้ำมันด้วย AI และดูค่าสดผ่านสาย K-Line ทดลองใช้ 2 ชั่วโมง">
 <meta name="theme-color" content="#050412">
 <meta property="og:type" content="website">
-<meta property="og:title" content="XZ Performance โปรแกรมจูนกล่อง ECU มอเตอร์ไซค์">
-<meta property="og:description" content="ภาษาไทยทั้งโปรแกรม ออโต้จูนน้ำมันด้วย AI และดูค่าสดผ่านสาย K-Line ทดลองใช้ 2 ชั่วโมง">
-<meta property="og:image" content="https://miksosad.github.io/xz-performance/hero.jpg">
+<meta property="og:title" content="XZ Performance จูน ECU แบบเห็นทั้งแมพ">
+<meta property="og:description" content="โปรแกรมจูนกล่อง ECU มอเตอร์ไซค์ ภาษาไทยทั้งโปรแกรม ออโต้จูนน้ำมันด้วย AI ทดลองใช้ 2 ชั่วโมง">
+<meta property="og:image" content="https://miksosad.github.io/xz-performance/og.jpg">
 <meta property="og:url" content="https://miksosad.github.io/xz-performance/">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#050412;--panel:#0d0b28;--line:#2a2766;--ink:#f1f2ff;--soft:#c3c7ee;--cyan:#5ff3ff;--blue:#2f7bff;--violet:#8a5cff;--pink:#ff5fd2;
---run:linear-gradient(90deg,var(--cyan),var(--blue) 35%,var(--violet) 65%,var(--pink));
---head:"Chakra Petch","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;
---cut:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
-p{margin:0 0 14px;max-width:62ch}a{color:var(--cyan)}img,video{display:block;max-width:100%;height:auto}
-.wrap{max-width:1200px;margin:0 auto;padding:0 22px}.soft{color:var(--soft)}
-section{padding:96px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:600 18px var(--head);text-decoration:none;color:var(--ink);background:#17144a;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .2s,background .2s}
-.btn:hover{background:#231f6b}
-.btn.go{background:linear-gradient(90deg,#d61fb0,#7a35f0 55%,#2168f5)}.btn.go:hover{filter:brightness(1.2)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.frame{position:relative;overflow:hidden;padding:1.5px;background:var(--run);clip-path:var(--cut)}
-.frame::before{content:"";position:absolute;left:50%;top:50%;width:125%;aspect-ratio:1;margin:-62.5% 0 0 -62.5%;background:conic-gradient(rgba(255,255,255,0) 78%,#fff 97%,rgba(255,255,255,0));animation:run 6s linear infinite paused}
-.frame.in::before{animation-play-state:running}
-@keyframes run{to{transform:rotate(1turn)}}
-.frame>*{clip-path:var(--cut);width:100%;background:#000}
-[hidden]{display:none!important}
-.pulse{position:fixed;z-index:20;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--cyan),var(--blue),var(--violet),var(--pink),var(--cyan));-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%);animation:pulse .5s cubic-bezier(.1,.7,.3,1) forwards}
-@keyframes pulse{from{transform:scale(.08) rotate(0);opacity:1}to{transform:scale(1) rotate(140deg);opacity:0}}
-@media(max-width:700px){section{padding:64px 0}}
-
-.top{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s}
-.top.on{background:rgba(5,4,18,.94)}
-.top .wrap{display:flex;align-items:center;gap:26px;min-height:72px}
-.top img{width:104px}.top nav{display:flex;gap:26px;margin-left:auto}
-.top nav a{color:var(--ink);text-decoration:none;font-weight:500}.top nav a:hover{color:var(--cyan)}
-.top .btn{min-height:42px;font-size:16px;padding:0 20px}
-.top nav+*{margin-left:0}
-#snd{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:var(--cyan)}
-#snd:focus-visible{outline:2px solid var(--cyan)}#snd svg{width:24px;height:24px}#snd[aria-pressed=false]{color:#8a8fc4}
-#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
-.lights{display:flex;gap:3px;height:4px;padding:0 3px}.lights i{flex:1;background:rgba(143,148,201,.16);transform:skewX(-30deg);transition:background .15s,box-shadow .15s}
-.lights i.on{background:var(--c);box-shadow:0 0 10px var(--c)}
-@media(max-width:820px){.top nav{display:none}#snd{margin-left:auto!important}.top .wrap{gap:10px}}
-
-.hero{position:relative;padding:0;overflow:hidden;background:radial-gradient(90% 60% at 75% 38%,#1b1470 0,rgba(27,20,112,0) 70%),radial-gradient(60% 50% at 95% 60%,#4a0f55 0,rgba(74,15,85,0) 75%),var(--bg)}
-#map{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;min-height:min(860px,100svh);display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:64px}
-.hero h1{font-size:clamp(42px,7vw,84px);line-height:1.12;max-width:11em;text-shadow:0 0 34px rgba(5,4,18,.9)}
-.hero p{font-size:20px;max-width:32em;margin:20px 0 28px;color:#dfe2ff;text-shadow:0 0 16px var(--bg),0 0 6px var(--bg)}
-.acts{display:flex;flex-wrap:wrap;gap:14px}
-.hero .hint{position:absolute;right:22px;bottom:26px;margin:0;font-size:15px;color:var(--soft)}
-.hero .facts{font-size:16px;margin:20px 0 0;color:var(--soft)}
-@media(min-width:821px){#map{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 22%,#000 64%);mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 22%,#000 64%)}}
-@media(max-width:820px){.hero .wrap{justify-content:flex-start;min-height:0;padding-bottom:330px}.hero .hint{bottom:14px}.hero p{font-size:18px}}
-
-.show{padding-top:56px}
-.show .big{max-width:1120px;margin:0 auto;will-change:transform;transform:perspective(1500px) rotateX(calc(var(--k,0)*26deg)) scale(calc(1 - var(--k,0)*.08));transform-origin:50% 100%;filter:drop-shadow(0 30px 70px rgba(47,123,255,.35))}
-.show h2,.show p{text-align:center;margin-inline:auto}.show p{margin-bottom:36px}
-
-.tour{background:var(--panel);border-block:1px solid var(--line)}
-.tour .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:44px;margin-top:36px;align-items:center}
-.tabs{display:flex;flex-direction:column}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 0 18px 22px;border-left:3px solid var(--line);color:var(--soft);transition:color .2s}
-.tabs button b{display:block;font:600 21px/1.3 var(--head)}
-.tabs button span{display:none;margin-top:6px;font-size:16px;line-height:1.6;color:var(--soft)}
-.tabs button:hover{color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--cyan)}
-.tabs button[aria-selected=true]{color:#fff;border-image:linear-gradient(var(--cyan),var(--violet),var(--pink)) 1}
-.tabs button[aria-selected=true] span{display:block}
-#screen img{aspect-ratio:16/9;transition:opacity .22s}
-#screen{position:relative}#scan{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:16/9;overflow:hidden;pointer-events:none}
-#scan.go::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(95,243,255,0) 72%,rgba(95,243,255,.22) 98%,#fff 99.4%,rgba(95,243,255,0));transform:translateY(-100%);animation:scan .75s ease-in-out}
-@keyframes scan{to{transform:translateY(100%)}}
-#say{display:none}
-@media(max-width:900px){.tour .grid{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{flex-direction:row;overflow-x:auto;gap:6px;margin:0 -22px;padding:0 22px 8px;scrollbar-width:none}
-.tabs button{flex:none;border-left:0;border-bottom:3px solid var(--line);padding:10px 14px;min-height:48px}.tabs button b{font-size:18px}.tabs button[aria-selected=true] span{display:none}#say{display:block;margin:16px 0 0;min-height:7.5em}}
-
-.clip video{aspect-ratio:16/9}.clip .wrap{max-width:1060px}
-
-.try .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:36px}
-.try ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.try li{counter-increment:s;position:relative;padding:0 0 30px 66px}
-.try li::before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;font:700 22px var(--head);background:#17144a;color:var(--cyan);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.try li:not(:last-child)::after{content:"";position:absolute;left:21px;top:52px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
-.try li b{display:block;font:600 21px/1.4 var(--head)}.try li{color:var(--soft)}.try li b{color:var(--ink)}
-@media(max-width:900px){.try .grid{grid-template-columns:minmax(0,1fr);gap:28px}}
-
-.need{background:var(--panel);border-block:1px solid var(--line)}
-.need .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}.need h2{font-size:32px}
-.need ul{list-style:none;margin:0;padding:0}.need li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}
-@media(max-width:820px){.need .wrap{grid-template-columns:minmax(0,1fr)}}
-
-.faq .wrap{max-width:900px}
-.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font:600 20px/1.4 var(--head);position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;color:var(--cyan)}
-.faq details[open] summary::after{content:"−";color:var(--pink)}.faq details p{color:var(--soft);padding-bottom:10px}
-
-.ask{background:radial-gradient(70% 90% at 15% 100%,#0f2f86 0,rgba(15,47,134,0) 70%),radial-gradient(70% 90% at 90% 100%,#651267 0,rgba(101,18,103,0) 70%),var(--bg)}
-.ask .wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:center}
-.ask .acts{margin:26px 0 18px}.ask .acts .btn{min-height:62px;font-size:20px}
-#dial{width:100%;overflow:visible}#dial text{text-anchor:middle;fill:#fff;font-family:var(--head);font-weight:700}
-#dial .run{stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}#dial.go .run{stroke-dashoffset:0}
-@media(max-width:820px){.ask .wrap{grid-template-columns:minmax(0,1fr);gap:20px}#dial{max-width:320px;margin:0 auto}}
-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-align:center}footer p{margin:0 auto}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="modulepreload" href="scene.js?v=30">
 </head>
 <body>
-<header class="top" id="top"><div class="wrap">
-  <a href="#home" aria-label="ไปบนสุด"><img src="logo.png" alt="XZ Performance" width="640" height="329"></a>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="read" aria-hidden="true"><b></b><span></span></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="ไปบนสุด"><img src="logo.png" alt="XZ Performance" width="640" height="329"></a>
+  <div id="gear" aria-hidden="true"><span>เกียร์</span><b>N</b></div>
   <nav aria-label="ส่วนของหน้า"><a href="#features">ทำอะไรได้</a><a href="#try">วิธีทดลอง</a><a href="#faq">คำถาม</a></nav>
   <button id="snd" type="button" aria-pressed="true" aria-label="เสียงคลิก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="off" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
   <a class="btn go" data-fb href="https://www.facebook.com/share/1ELQ6H1NAg/?mibextid=wwXIfr">ขอลิงก์โหลด</a>
 </div><div class="lights" id="lights" aria-hidden="true"></div></header>
 
-<section class="hero" id="home">
-  <canvas id="map" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h1>จูนกล่อง ECU มอเตอร์ไซค์ เป็นภาษาไทย</h1>
-    <p>เปิดไฟล์ BIN คู่กับ XDF เห็นตารางน้ำมันและองศาไฟเต็มจอ แล้วให้ AI บอกว่าแต่ละช่องควรเพิ่มหรือลดน้ำมันจากการขี่จริง</p>
-    <div class="acts"><a class="btn go" data-fb href="https://www.facebook.com/share/1ELQ6H1NAg/?mibextid=wwXIfr">ทักขอลิงก์โหลด</a><a class="btn" href="#try">ดูวิธีทดลอง</a></div>
-    <p class="facts">ทดลองใช้ 2 ชั่วโมง บน Windows 10 / 11 แบบ 64 บิต</p>
-    <p class="hint">แมพจำลอง ชี้หรือแตะเพื่ออ่านค่า</p>
-  </div>
+<main>
+<section class="hero" id="home" data-gear="N"><div class="wrap">
+  <h1>จูน ECU<br>แบบเห็นทั้งแมพ</h1>
+  <p>โปรแกรมจูนกล่องมอเตอร์ไซค์บน Windows ภาษาไทยทั้งโปรแกรม เปิด BIN คู่กับ XDF แล้วให้ AI ช่วยแก้ตารางน้ำมันจากการขี่จริง</p>
+  <div class="acts"><a class="btn go" data-fb href="https://www.facebook.com/share/1ELQ6H1NAg/?mibextid=wwXIfr">ทักขอลิงก์โหลด</a><a class="btn" href="#try">ดูวิธีทดลอง</a></div>
+  <p class="facts">ทดลองใช้ 2 ชั่วโมง บน Windows 10 / 11</p>
+  </div><p class="hint">แมพจำลอง ชี้หรือแตะเพื่ออ่านค่า</p>
 </section>
 
-<section class="show"><div class="wrap">
-  <h2>เห็นครบทุกช่องในจอเดียว</h2>
-  <p class="soft">ตารางน้ำมันทั้งตาราง สีบอกค่ามากน้อย ไม่ต้องเลื่อนหา</p>
-  <div class="big"><div class="frame"><img src="hero.jpg" srcset="hero_800.jpg 800w, hero.jpg 1600w" sizes="(max-width:1160px) 100vw, 1120px" width="1600" height="900" alt="หน้าตารางน้ำมัน Fuel 1 ของโปรแกรม แสดงเต็มจอพร้อมสีตามค่า"></div></div>
+<section class="pin" id="flat" data-gear="1"><div class="stay">
+  <div class="cap"><h2>1 แท่ง คือ 1 ช่องในกล่อง</h2><p>ยิ่งสูง หัวฉีดยิ่งเปิดนาน รถใช้แท่งไหนขึ้นอยู่กับรอบและคันเร่งตอนนั้น</p></div>
+  <div class="cap high"><h2>กางออกมา คือตาราง 875 ช่องที่คุณจูน</h2></div>
+  <div id="shot"><div class="frame"><img src="hero.jpg" srcset="hero_800.jpg 800w, hero.jpg 1600w" sizes="(max-width:860px) 94vw, 1180px" width="1600" height="900" alt="หน้าตารางน้ำมัน Fuel 1 ในโปรแกรมจริง เห็นครบทุกช่องพร้อมสีตามค่า"></div></div>
+  <div class="cap high"><h2>เห็นครบทุกช่องในจอเดียว</h2></div>
 </div></section>
 
-<section class="tour" id="features"><div class="wrap">
-  <h2>ทำอะไรได้บ้าง</h2>
-  <p class="soft">ภาพถ่ายจากโปรแกรมจริง ข้อมูลการขี่ในภาพเป็นข้อมูลจำลอง</p>
-  <div class="grid">
-    <div class="tabs" role="tablist" aria-label="ฟีเจอร์" id="tabs"></div>
-    <div id="screen" role="tabpanel"><div class="frame"><img id="pic" src="ai.jpg" width="1600" height="900" alt=""></div><div id="scan" aria-hidden="true"></div><p id="say" class="soft"></p></div>
-  </div>
+<section class="pin" id="ai" data-gear="2"><div class="stay">
+  <div class="cap"><h2>ออกไปขี่</h2><p>โปรแกรมจำว่ารถใช้ช่องไหนบ้าง และส่วนผสมตอนนั้นหนาหรือบาง ช่องที่ขี่ผ่านแล้วจะสว่างขึ้น</p></div>
+  <div class="cap"><h2>AI บอกทีละช่อง</h2><p>เทียบกับ AFR ที่คุณตั้งไว้ แล้วบอกว่าช่องไหนควรเพิ่มหรือลดน้ำมัน ใช้ได้ทั้งไวด์แบนด์และ O2 เดิมของรถ</p><div class="tally" id="tally"></div></div>
+  <div class="cap"><h2>กดครั้งเดียว ตารางเข้าที่</h2><p>ค่าลงตารางเมื่อคุณกดเท่านั้น ไม่พอใจก็ย้อนกลับได้ และช่องที่ยังไม่ได้ขี่จะไม่ถูกแตะ</p></div>
 </div></section>
 
-<section class="clip"><div class="wrap">
+<section class="solid cockpit" id="features" data-gear="3"><div class="wrap">
+  <div class="words"><h2>นั่งหลังจอจริง</h2><p class="soft">ภาพจากโปรแกรมจริง ข้อมูลการขี่ในภาพเป็นข้อมูลจำลอง</p></div>
+  <div id="desk"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="ฟีเจอร์"></div>
+  <p id="say" role="tabpanel" aria-live="polite"></p>
+</div></section>
+
+<section class="solid clip" data-gear="4" style="padding-top:0"><div class="wrap">
   <h2>ดูโปรแกรมทำงาน 24 วินาที</h2>
   <div class="frame"><video controls preload="none" poster="poster.jpg" width="1920" height="1080" playsinline><source src="xz_performance.mp4" type="video/mp4"></video></div>
 </div></section>
 
-<section class="try" id="try" style="padding-top:0"><div class="wrap">
+<section class="solid try" id="try" data-gear="4"><div class="wrap">
   <h2>เริ่มทดลองใน 4 ขั้น</h2>
   <p class="soft">คีย์ทดลองใช้ได้ 2 ชั่วโมง นับเฉพาะตอนเปิดโปรแกรม</p>
   <div class="grid">
@@ -173,31 +79,28 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);fo
   </div>
 </div></section>
 
-<section class="need"><div class="wrap">
-  <div><h2>เครื่องที่ใช้ได้</h2><ul>
-    <li>Windows 10 (1703 ขึ้นไป) หรือ Windows 11 แบบ 64 บิต</li>
-    <li>ต่ออินเทอร์เน็ตตอนติดตั้งครั้งแรก ตัวติดตั้งจะโหลด Python จาก python.org ประมาณ 11 MB</li>
-    <li>พื้นที่ว่างประมาณ 150 MB</li>
-    <li>สาย USB K-Line ถ้าจะดูค่าสดหรือลบโค้ด</li></ul></div>
-  <div><h2>ในตัวทดลองมีอะไร</h2><ul>
-    <li>ใช้ได้ทุกฟีเจอร์ตามเวลาของคีย์</li>
-    <li>ใช้ไฟล์ BIN และ XDF ของคุณเอง แบบเดียวกับที่ใช้กับ TunerPro</li>
-    <li>ไม่เขียนทับไฟล์เดิม บันทึกครั้งแรกต้องตั้งชื่อใหม่เสมอ</li>
-    <li>คู่มือภาษาไทยมากับโปรแกรม</li></ul></div>
-</div></section>
-
-<section class="faq" id="faq"><div class="wrap">
-  <h2>คำถามที่พบบ่อย</h2>
+<section class="solid more" id="faq" data-gear="5"><div class="wrap">
+  <div><h2>คำถามที่พบบ่อย</h2>
   <details><summary>โปรแกรมแฟลชกล่องได้ไหม</summary><p>ไม่ได้ โปรแกรมแก้ไฟล์ BIN ในคอมพิวเตอร์ แล้วคุณแฟลชลงกล่องด้วยเครื่องมือที่ใช้อยู่ ตอนต่อรถโปรแกรมอ่านค่าอย่างเดียว ส่งได้แค่คำสั่งลบโค้ดเมื่อดับเครื่องแล้วและกดยืนยัน</p></details>
   <details><summary>ใช้กับรถรุ่นไหนได้</summary><p>เปิดไฟล์ BIN คู่กับ XDF แบบที่ใช้กับ TunerPro ได้ ส่วนการดูค่าสดและลบโค้ดใช้กับกล่อง Honda ที่สื่อสารทางสาย K-Line</p></details>
   <details><summary>ไฟล์เดิมจะถูกเขียนทับไหม</summary><p>ไม่ ครั้งแรกที่บันทึก โปรแกรมให้ตั้งชื่อไฟล์ใหม่เสมอ ก่อนแฟลชควรเก็บไฟล์เดิมไว้ทุกครั้ง</p></details>
   <details><summary>Windows ขึ้นเตือนตอนเปิดไฟล์ติดตั้ง</summary><p>ขึ้นเพราะไฟล์ติดตั้งยังไม่ได้ลงลายเซ็นผู้พัฒนา กด ข้อมูลเพิ่มเติม แล้วกด เรียกใช้ต่อไป ใช้เฉพาะไฟล์จากลิงก์ที่ผู้พัฒนาส่งให้</p></details>
   <details><summary>คีย์หมดเวลาแล้วงานที่ทำค้างหายไหม</summary><p>ไม่หาย โปรแกรมเตือนก่อนหมด 10 นาที และตอนหมดเวลายังกดบันทึกงานก่อนปิดได้</p></details>
   <details><summary>เปลี่ยนคอมพิวเตอร์ได้ไหม</summary><p>คีย์ใช้ได้กับเครื่องที่ส่งรหัสมา ถ้าเปลี่ยนเครื่องหรือลง Windows ใหม่ รหัสเครื่องจะเปลี่ยน ให้ทักผู้พัฒนา</p></details>
-  <details><summary>ต้องต่ออินเทอร์เน็ตตลอดไหม</summary><p>ไม่ต้อง ต่อแค่ตอนติดตั้งครั้งแรก ใช้หน้างานที่ไม่มีเน็ตได้</p></details>
+  <details><summary>ต้องต่ออินเทอร์เน็ตตลอดไหม</summary><p>ไม่ต้อง ต่อแค่ตอนติดตั้งครั้งแรก ใช้หน้างานที่ไม่มีเน็ตได้</p></details></div>
+  <div><h2>เครื่องที่ใช้ได้</h2><ul>
+    <li>Windows 10 (1703 ขึ้นไป) หรือ Windows 11 แบบ 64 บิต</li>
+    <li>ต่ออินเทอร์เน็ตตอนติดตั้งครั้งแรก ตัวติดตั้งจะโหลด Python จาก python.org ประมาณ 11 MB</li>
+    <li>พื้นที่ว่างประมาณ 150 MB</li>
+    <li>สาย USB K-Line ถ้าจะดูค่าสดหรือลบโค้ด</li></ul>
+  <h2>ในตัวทดลองมีอะไร</h2><ul>
+    <li>ใช้ได้ทุกฟีเจอร์ตามเวลาของคีย์</li>
+    <li>ใช้ไฟล์ BIN และ XDF ของคุณเอง แบบเดียวกับที่ใช้กับ TunerPro</li>
+    <li>ไม่เขียนทับไฟล์เดิม บันทึกครั้งแรกต้องตั้งชื่อใหม่เสมอ</li>
+    <li>คู่มือภาษาไทยมากับโปรแกรม</li></ul></div>
 </div></section>
 
-<section class="ask" id="key"><div class="wrap">
+<section class="ask" id="key" data-gear="6"><div class="wrap">
   <svg id="dial" viewBox="0 0 320 262" role="img" aria-label="ทดลองใช้ 2 ชั่วโมง นับเฉพาะตอนเปิดโปรแกรม">
     <defs><linearGradient id="sw"><stop stop-color="#5ff3ff"/><stop offset=".35" stop-color="#2f7bff"/><stop offset=".65" stop-color="#8a5cff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs>
     <g fill="none"><path d="M47.400 225A130 130 0 1 1 272.600 225" stroke="#fff" stroke-opacity=".09" stroke-width="16"/>
@@ -206,202 +109,13 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);fo
     <path pathLength="241" stroke-dasharray="1 9" d="M65 215A110 110 0 1 1 255 215" stroke="#c3c7ee" stroke-width="10"/></g>
     <text x="160" y="186" font-size="112">2</text><text x="160" y="224" font-size="24">ชั่วโมงทดลอง</text>
   </svg>
-  <div>
-    <h2>อยากลอง ทักผู้พัฒนาได้เลย</h2>
-    <p class="soft" id="askText">ขอลิงก์โหลดและคีย์ทดลองได้ในแชตเดียว นับเวลาเฉพาะตอนเปิดโปรแกรม ถ้าลองแล้วอยากใช้ต่อก็ทักที่เดิม</p>
-    <div class="acts"><a class="btn go" data-fb href="https://www.facebook.com/share/1ELQ6H1NAg/?mibextid=wwXIfr">ทักทาง Facebook</a><a class="btn" id="askBtn" data-key href="#key" hidden>ขอคีย์ทดลอง</a></div>
-    <p class="soft">ลิงก์เปิดหน้า Facebook ของผู้พัฒนา แล้วกดส่งข้อความ</p>
-  </div>
+  <h2>อยากลอง ทักผู้พัฒนาได้เลย</h2>
+  <p class="soft">ขอลิงก์โหลดและคีย์ทดลองได้ในแชตเดียว</p>
+  <div class="acts"><a class="btn go" data-fb href="https://www.facebook.com/share/1ELQ6H1NAg/?mibextid=wwXIfr">ทักทาง Facebook</a><a class="btn" data-key href="#key" hidden>ขอคีย์ทดลอง</a></div>
+  <p class="soft">ลิงก์เปิดหน้า Facebook ของผู้พัฒนา แล้วกดส่งข้อความ</p>
 </div></section>
+</main>
 <footer><div class="wrap"><p>XZ Performance ไม่ใช่ผลิตภัณฑ์ของ TunerPro หรือ Honda ชื่อเหล่านี้ใช้บอกว่าไฟล์และรถแบบไหนใช้ร่วมกันได้</p></div></footer>
-
-<script>
-{
-const KEY_PAGE = "";   // the shop's key request page (Google Apps Script web app link)
-const $ = (id) => document.getElementById(id), all = (q) => document.querySelectorAll(q);
-const out = (a) => { a.target = "_blank"; a.rel = "noopener"; };
-all("[data-fb]").forEach(out);
-if (KEY_PAGE.startsWith("https://")) {
-  all("[data-key]").forEach((a) => { a.href = KEY_PAGE; out(a); a.hidden = false; });
-  $("askStep").innerHTML = "<b>กดขอคีย์ในเว็บ</b>วางรหัสเครื่อง ใส่ชื่อและเบอร์โทร ได้คีย์ทันที ขอได้คนละ 1 ครั้ง และเครื่องละ 1 ครั้ง";
-}
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-// ---- click sounds, made here: a relay tick, a gear step for tabs, a spool-up for the main buttons ----
-let audio = null, loud = true;
-try { loud = localStorage.getItem("xz-sound") !== "off"; } catch {}
-function tone(at, type, from, to, long, gain, cutoff = 6000) {
-  const o = audio.createOscillator(), f = audio.createBiquadFilter(), v = audio.createGain();
-  o.type = type; o.frequency.setValueAtTime(from, at); o.frequency.exponentialRampToValueAtTime(to, at + long);
-  f.type = "lowpass"; f.frequency.value = cutoff;
-  v.gain.setValueAtTime(.0001, at); v.gain.exponentialRampToValueAtTime(gain, at + .004); v.gain.exponentialRampToValueAtTime(.0001, at + long);
-  o.connect(f).connect(v).connect(audio.destination); o.start(at); o.stop(at + long + .02);
-}
-function tick(at, gain) {
-  const n = audio.sampleRate * .018 | 0, b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4;
-  const s = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain();
-  s.buffer = b; f.type = "bandpass"; f.frequency.value = 3400; f.Q.value = .8; v.gain.value = gain;
-  s.connect(f).connect(v).connect(audio.destination); s.start(at);
-}
-function sound(kind, step = 0) {
-  if (!loud) return;
-  try {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
-    const at = audio.currentTime + .005;
-    tick(at, .5);
-    if (kind === "go") { tone(at, "sawtooth", 110, 660, .26, .10, 2200); tone(at + .03, "triangle", 440, 1760, .22, .09); tone(at + .2, "sine", 1760, 1740, .22, .06); }
-    else if (kind === "gear") { const n = 392 * 2 ** (step * 2 / 12); tone(at, "square", n * .5, n * .25, .07, .06, 1800); tone(at + .035, "triangle", n, n * 1.02, .13, .10); }
-    else if (kind === "open") { tone(at, "triangle", 520, 540, .07, .08); tone(at + .06, "triangle", 780, 800, .1, .08); }
-    else if (kind === "shut") { tone(at, "triangle", 780, 760, .07, .07); tone(at + .06, "triangle", 520, 500, .1, .07); }
-    else tone(at, "triangle", 1250, 620, .05, .06);
-  } catch {}
-}
-function showSound() { $("snd").setAttribute("aria-pressed", loud); $("snd").title = loud ? "ปิดเสียงคลิก" : "เปิดเสียงคลิก"; }
-$("snd").onclick = () => { loud = !loud; showSound(); try { localStorage.setItem("xz-sound", loud ? "on" : "off"); } catch {} };
-showSound();
-document.addEventListener("click", (e) => {
-  if (e.target.closest("video")) return;
-  const s = e.target.closest("summary"), tab = e.target.closest("[role=tab]");
-  if (tab) sound("gear", [...tab.parentNode.children].indexOf(tab));
-  else if (s) sound(s.parentNode.open ? "shut" : "open");
-  else sound(e.target.closest(".btn.go") ? "go" : "tick");
-  if (calm || !e.detail) return;                             // from the keyboard: no place to light up
-  const ring = document.createElement("i");
-  ring.className = "pulse"; ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px";
-  ring.onanimationend = () => ring.remove();
-  document.body.append(ring);
-});
-
-// ---- features ----
-const FEATURES = [
-  ["ai", "ออโต้จูนด้วย AI", "ขี่จริงแล้วให้ AI บอกเป็น % ว่าแต่ละช่องควรเพิ่มหรือลดน้ำมัน ใช้ได้ทั้งไวด์แบนด์และ O2 เดิมของรถ ค่าลงตารางเมื่อคุณกดเท่านั้น", "ตารางน้ำมันที่มีเครื่องหมายเพิ่ม ลด และพอดีจากผลออโต้จูน"],
-  ["helper", "ผู้ช่วยทีละขั้น", "เลือกข้อมูลการขี่ ตั้ง AFR ที่อยากได้ แล้วดูผลเป็นคำพูด ขี่ไม่ถึงบางรอบก็จูนเฉพาะรอบที่ขี่ครบแล้วได้", "หน้าต่างผู้ช่วยออโต้จูน 3 ขั้น"],
-  ["live", "ค่าสดผ่าน K-Line", "เห็นว่าเครื่องกำลังใช้ช่องไหนของตาราง พร้อมเกจ กราฟ และเซ็นเซอร์ทั้งหมด อ่านอย่างเดียว ไม่เขียนแมพลงกล่อง", "หน้าเรียลไทม์ที่มีจุดบอกช่องที่ใช้งานและเกจ"],
-  ["dtc", "เช็คและลบโค้ด", "อ่านโค้ดปัญหาพร้อมความหมายภาษาไทยและสิ่งที่ควรตรวจ ลบแล้วโปรแกรมอ่านซ้ำให้ดูว่าหายจริง", "หน้าเช็คโค้ดพร้อมคำอธิบายภาษาไทย"],
-  ["layout", "จัดหน้าจอได้เอง", "เลือกตำแหน่งแถบเครื่องมือได้หลายแบบ มีเทียบไฟล์ BIN กราฟ 3D ตรวจ checksum และเครื่องคิดเลข AFR", "โปรแกรมแบบแถบเครื่องมืออยู่ด้านล่าง"],
-];
-$("tabs").innerHTML = FEATURES.map(([k, t, s], i) => `<button role="tab" id="t${i}" aria-controls="screen"><b>${t}</b><span>${s}</span></button>`).join("");
-const tabs = [...$("tabs").children];
-let turn = 0;
-function pick(i, focus) {
-  const [k, , say, alt] = FEATURES[i], pic = $("pic"), mine = ++turn;
-  tabs.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
-  $("say").textContent = say;
-  const src = innerWidth < 700 && devicePixelRatio < 2 ? `${k}_800.jpg` : `${k}.jpg`;
-  if (!pic.src.endsWith("/" + src)) {
-    pic.style.opacity = .15;
-    $("scan").classList.remove("go"); void $("scan").offsetWidth; $("scan").classList.add("go");
-    const next = new Image();
-    next.onload = next.onerror = () => { if (mine === turn) { pic.src = src; pic.style.opacity = 1; } };
-    next.src = src;
-  }
-  pic.alt = alt;
-  if (focus) { tabs[i].focus(); }
-  const bar = $("tabs");
-  if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[i].offsetLeft - 40, behavior: "smooth" });
-}
-tabs.forEach((b, i) => {
-  b.onclick = () => pick(i);
-  b.onkeydown = (e) => {
-    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
-  };
-});
-pick(0);
-
-// ---- shift lights show how far down the page is; the big screen lies back and stands up as it comes in ----
-const mix = (k) => { const s = [[95, 243, 255], [47, 123, 255], [138, 92, 255], [255, 95, 210]], x = Math.min(k, .999) * 3, i = x | 0; return s[i].map((v, c) => v + (s[i + 1][c] - v) * (x - i) | 0); };
-$("lights").innerHTML = Array.from({ length: 32 }, (_, i) => `<i style="--c:rgb(${mix(i / 31)})"></i>`).join("");
-const bulbs = [...$("lights").children], big = document.querySelector(".big");
-let lit = -1, asked = false;
-function onScroll() {
-  asked = false;
-  const far = document.documentElement.scrollHeight - innerHeight, n = Math.round(Math.min(scrollY / far, 1) * bulbs.length);
-  if (n !== lit) { lit = n; bulbs.forEach((b, i) => b.classList.toggle("on", i < n)); }
-  $("top").classList.toggle("on", scrollY > 30);
-  if (!calm) { const y = big.offsetTop - scrollY; big.style.setProperty("--k", Math.min(Math.max((y - innerHeight * .22) / (innerHeight * .75), 0), 1).toFixed(3)); }
-}
-const ask = () => { if (!asked) { asked = true; requestAnimationFrame(onScroll); } };
-addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); onScroll();
-const dialSeen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { $("dial").classList.add("go"); dialSeen.disconnect(); } }, { threshold: .4 });
-dialSeen.observe($("dial"));
-const near = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)));   // the running light only where it is seen
-all(".frame").forEach((f) => near.observe(f));
-
-// ---- the picture in the hero: a fuel map as a surface, with the engine's working point running over it ----
-const cv = $("map"), g = cv.getContext("2d"), COLS = 26, ROWS = 16;
-const STOPS = [[47, 123, 255], [95, 243, 255], [138, 92, 255], [255, 95, 210]];
-const tint = (k) => { const x = Math.min(Math.max(k, 0), .999) * 3, i = x | 0, f = x - i; return STOPS[i].map((v, c) => v + (STOPS[i + 1][c] - v) * f | 0); };
-const height = (u, v, t) => .16 + .62 * (1 - Math.exp(-2.6 * u)) * (.72 + .28 * Math.sin(v * 3 - .5)) + .10 * Math.sin(v * 6.5 + u * 4 + t * .35) * u;
-let W, H, seen = true, lastT = 0, born = 0, trail = [], grid = [], at = [.5, .5], hand = null, handT = -9e9, lean = 0;
-function size() {
-  const r = Math.min(devicePixelRatio || 1, 1.5);
-  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
-}
-function spot(u, v, z, a) {
-  const x = u - .5, y = (v - .5) * .95; const rx = x * Math.cos(a) - y * Math.sin(a), ry = x * Math.sin(a) + y * Math.cos(a);
-  const small = W < 820, s = small ? W * .98 : Math.min(W * .62, 900), d = 1 / (1.55 + ry * .55);
-  return [(small ? W * .5 : W * .70) + rx * s * d * 1.6, (small ? H - 125 : H * .66) + ry * s * .52 * d - (z - .3) * s * .50 * d];
-}
-const label = (o, lines) => {                                // the reading at the working point, on a leader line
-  const right = o[0] + 230 < W, x = o[0] + (right ? 44 : -204), y = Math.max(o[1] - 128, 84), w = 160, h = 88, c = 10;
-  g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 1.2;
-  g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(right ? x : x + w, y + h - c); g.stroke();
-  g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x, y + h); g.lineTo(x, y + c); g.closePath();
-  g.fillStyle = "rgba(5,4,18,.86)"; g.fill(); g.strokeStyle = "#5ff3ff"; g.stroke();
-  g.fillStyle = "#fff"; g.font = '700 26px "Chakra Petch",sans-serif'; g.fillText(lines[0], x + 14, y + 34);
-  g.fillStyle = "#c3c7ee"; g.font = '500 15px "IBM Plex Sans Thai",sans-serif'; g.fillText(lines[1], x + 14, y + 56); g.fillText(lines[2], x + 14, y + 76);
-};
-function draw(ms) {
-  const t = ms / 1000, up = calm ? 1 : 1 - (1 - Math.min((ms - born) / 1800, 1)) ** 3;   // the map rises once at the start
-  const held = ms - handT < 3500;
-  lean += ((held && hand ? hand[0] / W - .7 : 0) * .22 - lean) * .06;
-  const a = -.62 + .10 * Math.sin(t * .16) + lean, z = (u, v) => height(u, v, t) * up;
-  g.clearRect(0, 0, W, H); grid = [];
-  for (let i = 0; i <= ROWS; i++) { grid.push([]); for (let j = 0; j <= COLS; j++) { const h = z(j / COLS, i / ROWS); grid[i].push([...spot(j / COLS, i / ROWS, h, a), h]); } }
-  let goal = [.5 + .42 * Math.sin(t * .55) * Math.cos(t * .21), .5 + .42 * Math.sin(t * .37 + 1)];
-  if (held && hand) {                                       // the cell nearest the pointer
-    let best = 1e9;
-    grid.forEach((row, i) => row.forEach((p, j) => { const d = (p[0] - hand[0]) ** 2 + (p[1] - hand[1]) ** 2; if (d < best) { best = d; goal = [j / COLS, i / ROWS]; } }));
-  }
-  at = at.map((x, i) => x + (goal[i] - x) * (held ? .2 : .06));
-  const cj = Math.min(at[0] * COLS | 0, COLS - 1), ci = Math.min(at[1] * ROWS | 0, ROWS - 1), sweep = up * (ROWS + COLS) * 1.15;
-  for (let i = 0; i < ROWS; i++) for (let j = 0; j < COLS; j++) {
-    const p = grid[i][j], q = grid[i][j + 1], r = grid[i + 1][j + 1], s = grid[i + 1][j], c = tint((p[2] + r[2] - .3) / 1.35);
-    const front = sweep - i - j;
-    if (front < 0) continue;
-    const hot = i === ci && j === cj, near = i === ci || j === cj;
-    g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.lineTo(r[0], r[1]); g.lineTo(s[0], s[1]); g.closePath();
-    g.fillStyle = hot ? "#fff" : near ? `rgba(${c[0] * .55 | 0},${c[1] * .45 | 0},${c[2] * .7 | 0},.92)` : `rgba(${c[0] * .20 | 0},${c[1] * .16 | 0},${c[2] * .34 | 0},.88)`; g.fill();
-    g.strokeStyle = up < 1 && front < 3 ? "#fff" : `rgba(${c},.62)`; g.lineWidth = 1; g.stroke();
-  }
-  trail.push([...at]); if (trail.length > 40) trail.shift();
-  g.lineCap = "round";
-  for (let k = 1; k < trail.length; k++) {
-    const A = trail[k - 1], B = trail[k], p = spot(A[0], A[1], z(...A) + .012, a), q = spot(B[0], B[1], z(...B) + .012, a);
-    g.strokeStyle = `rgba(255,255,255,${k / trail.length * .9})`; g.lineWidth = 1 + 2.5 * k / trail.length;
-    g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
-  }
-  const o = spot(at[0], at[1], z(...at) + .012, a), glow = g.createRadialGradient(o[0], o[1], 0, o[0], o[1], 34);
-  glow.addColorStop(0, "#fff"); glow.addColorStop(.16, "rgba(255,255,255,.95)"); glow.addColorStop(.2, "rgba(255,95,210,.6)"); glow.addColorStop(1, "rgba(255,95,210,0)");
-  g.fillStyle = glow; g.fillRect(o[0] - 34, o[1] - 34, 68, 68);
-  if (up > .9) label(o, [(.4 + z(...at) * 5).toFixed(2) + " ms", (1000 + Math.round(at[1] * 210) * 50).toLocaleString("en-US") + " rpm", `คันเร่ง ${Math.round(at[0] ** 1.5 * 100)}%`]);
-}
-document.querySelector(".hero").addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); hand = [e.clientX - b.left, e.clientY - b.top]; handT = performance.now(); if (calm) draw(handT); }, { passive: true });
-document.querySelector(".hero").addEventListener("pointerdown", (e) => { const b = cv.getBoundingClientRect(); hand = [e.clientX - b.left, e.clientY - b.top]; handT = performance.now(); if (calm) draw(handT); }, { passive: true });
-function loop(ms) {
-  if (!seen || calm) return;
-  if (ms - lastT >= 38) { lastT = ms; draw(ms); }          // about 25 pictures a second
-  requestAnimationFrame(loop);
-}
-const start = () => requestAnimationFrame(loop);
-size(); born = performance.now(); draw(born + (calm ? 9000 : 0));
-const resized = new ResizeObserver(() => { size(); draw(lastT || performance.now()); }); resized.observe(cv);
-const watch = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) start(); }); watch.observe(cv);
-start();
-}
-</script>
+<script type="module" src="page.js?v=30"></script>
 </body>
 </html>
