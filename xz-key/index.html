@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="XZ ออกคีย์">
+<title>XZ Performance ออกคีย์</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050412;--panel:#0d0b28;--line:#2a2766;--ink:#f1f2ff;--soft:#c3c7ee;--cyan:#5ff3ff;--blue:#2f7bff;--violet:#8a5cff;--pink:#ff5fd2;--good:#46e0b4;--bad:#ff7b98;
+--head:"Chakra Petch","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;
+--cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;overflow-x:clip;background:radial-gradient(80% 60% at 0 0,#0f2f86 0,rgba(15,47,134,0) 70%) fixed,radial-gradient(80% 60% at 100% 100%,#5a1060 0,rgba(90,16,96,0) 70%) fixed,var(--bg)}
+h1,h2{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:24px;margin-bottom:12px}
+p{margin:0 0 10px}.soft{color:var(--soft)}.good{color:var(--good)}.bad{color:var(--bad)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;padding:0 20px;font:600 17px var(--head);background:#1b1858;clip-path:var(--cut);transition:background .15s,filter .15s}
+button:hover{background:#29247a}button:disabled{opacity:.4;cursor:default}
+button.go{background:linear-gradient(90deg,#d61fb0,#7a35f0 55%,#2168f5)}button.go:hover:enabled{filter:brightness(1.2)}
+button.plain{background:none;clip-path:none;color:var(--cyan);padding:0 8px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+input,select,textarea{width:100%;min-height:50px;padding:8px 14px;border:1px solid #3a397c;background:#08071a;border-radius:0;font-size:16px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+.pulse{position:fixed;z-index:20;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--cyan),var(--blue),var(--violet),var(--pink),var(--cyan));-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%);animation:pulse .5s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes pulse{from{transform:scale(.08);opacity:1}to{transform:scale(1) rotate(140deg);opacity:0}}
+
+#gate{max-width:400px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 28px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#gate>img{width:220px;height:auto;margin:0 auto 14px}
+#slots{display:flex;gap:10px;justify-content:center;margin:20px 0 6px}
+#slots i{width:42px;height:52px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:#1b1858;display:grid;place-items:center;transition:background .15s}
+#slots i.on{background:var(--c)}#slots i.on::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
+#slots.no{animation:no .35s}@keyframes no{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+#gateMsg{min-height:3.2em;margin:4px 0}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#pad button{min-height:64px;font-size:27px;touch-action:manipulation}#pad button:active{background:var(--blue)}#pad .word{font-size:16px}
+#bring{text-align:left;margin-top:14px}#bring .file{position:relative;display:grid;place-items:center;min-height:120px;margin:14px 0;border:2px dashed #4a48a0;text-align:center;font:600 18px var(--head)}
+#bring .file input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}#bring .file:focus-within,#bring .file:hover{border-color:var(--cyan)}
+#bring summary{cursor:pointer;min-height:44px;line-height:44px;color:var(--cyan)}
+
+header{border-bottom:1px solid var(--line);background:rgba(5,4,18,.7)}
+header div{max-width:1080px;margin:0 auto;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:14px}
+header img{width:96px;height:auto}header h1{font-size:23px;margin-right:auto}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:44px;align-items:start}
+#code{font:600 24px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.row{display:flex;gap:10px}.row>input{flex:1}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips button{padding:0 4px;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--cyan);color:#04121c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modes label{display:flex;gap:12px;margin:0 0 8px;padding:12px 14px;border:1px solid #3a397c;background:#08071a;font-weight:400;cursor:pointer}
+.modes label:has(:checked){border-color:var(--cyan)}.modes input{width:20px;min-height:20px;margin:3px 0 0;flex:none;accent-color:var(--cyan)}.modes b{display:block}
+#make{width:100%;min-height:62px;font-size:21px;margin-top:22px}
+aside{position:sticky;top:20px;text-align:center}
+#dial{width:100%;max-width:330px;overflow:visible}#dial text{text-anchor:middle;fill:#fff;font-family:var(--head);font-weight:700}
+#dial .run{stroke-dasharray:100 100;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+#out{padding:20px;background:var(--panel);border:1px solid var(--cyan);text-align:left}
+#key{font:500 14px/1.7 var(--mono);overflow-wrap:anywhere;user-select:all;margin:0 0 14px}
+#out button{width:100%;margin-top:8px}
+#past{grid-column:1/-1;border-top:1px solid var(--line);padding-top:26px}
+#past ol{list-style:none;margin:14px 0;padding:0}#past li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#past li div{flex:1}#past li b{display:block}#past li span{font:500 14px var(--mono);color:var(--cyan)}#past li small{display:block;color:var(--soft);font-size:14px}
+#past li button{min-height:44px;font-size:15px;padding:0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media(max-width:480px){#code{font-size:17px;letter-spacing:0;padding:8px 10px}.row button{padding:0 14px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:26px}aside{position:static;order:-1}#dial{max-width:210px}aside:has(#out:not([hidden])){order:0}aside:has(#out:not([hidden])) #dial{display:none}header h1{font-size:19px}header img{width:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="gate">
+  <img src="../xz-performance/logo.png" alt="XZ Performance" width="640" height="329">
+  <h1 id="gateTitle">ออกคีย์</h1>
+  <div id="bring" hidden>
+    <p class="soft">ทำครั้งเดียวในเครื่องนี้ เลือกไฟล์ <b>XZ_Performance_กุญแจออกคีย์.txt</b> กุญแจจะถูกเข้ารหัสเก็บในเครื่องนี้เท่านั้น</p>
+    <div class="file"><span>เลือกไฟล์กุญแจ</span><input id="file" type="file" accept=".txt,text/plain" aria-label="เลือกไฟล์กุญแจ"></div>
+    <details><summary>วางข้อความจากไฟล์แทน</summary><textarea id="secret" rows="3" placeholder="XZSK1..." autocomplete="off" spellcheck="false"></textarea><button id="useSecret" style="margin-top:8px">ใช้กุญแจนี้</button></details>
+    <p id="bringMsg" class="bad" role="alert"></p>
+  </div>
+  <div id="lock" hidden>
+    <div id="slots" aria-hidden="true"></div>
+    <p id="gateMsg" class="soft" role="status"></p>
+    <div id="pad"></div>
+    <button class="plain" id="forgot" style="margin-top:14px">ลืมรหัสผ่าน</button>
+  </div>
+</section>
+
+<div id="room" hidden>
+<header><div><img src="../xz-performance/logo.png" alt="" width="640" height="329"><h1>ออกคีย์</h1><button class="plain" id="snd" aria-pressed="true">เสียง: เปิด</button><button id="lockNow">ล็อก</button></div></header>
+<main>
+  <form id="form">
+    <label for="code" style="margin-top:0">รหัสเครื่องของลูกค้า</label>
+    <div class="row"><input id="code" placeholder="ABCD-EFGH-IJKL-MNOP" autocomplete="off" spellcheck="false" autocapitalize="characters"><button type="button" id="paste">วาง</button></div>
+    <p id="codeMsg" class="soft" role="status" style="margin-top:6px"></p>
+    <label for="who">ชื่อลูกค้า</label><input id="who" maxlength="80" autocomplete="off" placeholder="ชื่อในแชต หรือรุ่นรถ">
+    <label for="hours">ให้ใช้กี่ชั่วโมง</label>
+    <div class="chips" id="chips"></div>
+    <div class="two" style="margin-top:12px"><div><input id="hours" type="number" inputmode="numeric" min="0" max="65535" step="1" value="2"></div><p class="soft" style="margin:0;align-self:center">พิมพ์เองได้ 0 = ไม่จำกัดเวลา</p></div>
+    <label>นับเวลาแบบ</label>
+    <div class="modes"><label><input type="radio" name="mode" id="use" checked><span><b>เฉพาะตอนเปิดโปรแกรม</b><span class="soft">ปิดโปรแกรมแล้วเวลาหยุด</span></span></label>
+    <label><input type="radio" name="mode" id="clock"><span><b>ต่อเนื่องตั้งแต่ใส่คีย์</b><span class="soft">เวลาเดินตลอด เหมาะกับให้ใช้เป็นวัน</span></span></label></div>
+    <label for="within">ต้องใส่คีย์ภายใน</label>
+    <select id="within"><option value="1">1 วัน</option><option value="3">3 วัน</option><option value="7" selected>7 วัน</option><option value="30">30 วัน</option><option value="0">ไม่กำหนด</option></select>
+    <button class="go" id="make" disabled>ออกคีย์</button>
+  </form>
+  <aside>
+    <svg id="dial" viewBox="0 0 320 262" role="img" aria-label="เวลาของคีย์"><defs><linearGradient id="sw"><stop stop-color="#5ff3ff"/><stop offset=".35" stop-color="#2f7bff"/><stop offset=".65" stop-color="#8a5cff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs>
+    <g fill="none"><path d="M47.4 225A130 130 0 1 1 272.6 225" stroke="#fff" stroke-opacity=".09" stroke-width="16"/><path class="run" pathLength="100" d="M47.4 225A130 130 0 1 1 272.6 225" stroke="url(#sw)" stroke-width="16"/><path pathLength="241" stroke-dasharray="1 9" d="M65 215A110 110 0 1 1 255 215" stroke="#c3c7ee" stroke-width="10"/></g>
+    <text x="160" y="180" id="dialBig" font-size="96">2</text><text x="160" y="222" id="dialSmall" font-size="24">ชั่วโมง</text></svg>
+    <div id="out" hidden tabindex="-1"><h2>คีย์พร้อมส่ง</h2><p id="outWhat" class="soft"></p><p id="key"></p>
+      <button class="go" id="copyMsg">คัดลอกข้อความส่งลูกค้า</button><button id="share" hidden>แชร์ไปแอปแชต</button><button id="copyKey">คัดลอกคีย์อย่างเดียว</button><button class="plain" id="next">ออกคีย์ให้คนถัดไป</button>
+      <p id="note" class="good" role="status"></p></div>
+  </aside>
+  <section id="past">
+    <h2>คีย์ที่ออกไปแล้ว</h2>
+    <input id="find" placeholder="ค้นชื่อลูกค้าหรือรหัสเครื่อง" aria-label="ค้นประวัติ" autocomplete="off">
+    <ol id="rows"></ol><p id="count" class="soft"></p>
+    <div class="tools"><button class="plain" id="save">สำรองประวัติเป็นไฟล์</button><button class="plain" id="load">นำเข้าประวัติ</button><input id="loadFile" type="file" accept=".json,application/json" hidden><button class="plain" id="wipe">ลบกุญแจออกจากเครื่องนี้</button></div>
+    <p id="toolMsg" class="soft" role="status"></p>
+  </section>
+</main></div>
+<script type="module" src="app.js"></script>
+</body></html>
